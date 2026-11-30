@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "362088226356",
+    "project_id": "aturdana-5fea1",
+    "storage_bucket": "aturdana-5fea1.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:362088226356:android:fd9778bad8a42cb50fb461",
+        "android_client_info": {
+          "package_name": "com.aturdana.app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCNscFxnYKI-N9Zd34sQGwfzv5P5ZwVmp4"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

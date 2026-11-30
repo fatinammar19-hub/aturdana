@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/nav_main"
+    app:startDestination="@id/homeFragment">
+
+    <fragment
+        android:id="@+id/homeFragment"
+        android:name="com.aturdana.app.ui.home.HomeFragment"
+        android:label="@string/nav_home" />
+
+    <fragment
+        android:id="@+id/keuanganFragment"
+        android:name="com.aturdana.app.ui.keuangan.KeuanganFragment"
+        android:label="@string/nav_keuangan" />
+
+    <fragment
+        android:id="@+id/riwayatFragment"
+        android:name="com.aturdana.app.ui.riwayat.RiwayatFragment"
+        android:label="@string/nav_history" />
+
+    <fragment
+        android:id="@+id/profileFragment"
+        android:name="com.aturdana.app.ui.profile.ProfileFragment"
+        android:label="@string/nav_profile" />
+
+    <fragment
+        android:id="@+id/settingsFragment"
+        android:name="com.aturdana.app.ui.settings.SettingsFragment"
+        android:label="@string/settings_title" />
+
+    <fragment
+        android:id="@+id/formFragment"
+        android:name="com.aturdana.app.ui.keuangan.FormFragment"
+        android:label="@string/nav_keuangan">
+        <argument
+            android:name="keuanganId"
+            android:defaultValue="-1L"
+            app:argType="long" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/detailFragment"
+        android:name="com.aturdana.app.ui.keuangan.DetailFragment"
+        android:label="@string/nav_history">
+        <argument
+            android:name="keuanganId"
+            android:defaultValue="-1L"
+            app:argType="long" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/savingFragment"
+        android:name="com.aturdana.app.ui.saving.SavingFragment"
+        android:label="@string/my_savings">
+        <argument
+            android:name="tabunganId"
+            android:defaultValue="-1L"
+            app:argType="long" />
+    </fragment>
+</navigation>

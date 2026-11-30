@@ -1,0 +1,171 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.AturDana" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/brand_cyan</item>
+        <item name="colorOnPrimary">@color/white</item>
+        <item name="colorPrimaryContainer">@color/brand_cyan_light</item>
+        <item name="colorSecondaryContainer">@color/brand_cyan_light</item>
+        <item name="colorError">@color/danger_red</item>
+        <item name="android:colorBackground">@color/app_background</item>
+        <item name="android:windowBackground">@color/app_background</item>
+        <item name="android:statusBarColor">@color/app_background</item>
+        <item name="android:navigationBarColor">@color/surface_card</item>
+        <item name="android:windowLightStatusBar">@bool/light_system_bars</item>
+        <item name="android:windowLightNavigationBar">@bool/light_system_bars</item>
+
+        <!-- Font bawaan seluruh aplikasi: Poppins -->
+        <item name="android:fontFamily">@font/poppins</item>
+        <item name="fontFamily">@font/poppins</item>
+        <item name="textAppearanceHeadlineLarge">@style/TextAppearance.AturDana.HeadlineLarge</item>
+        <item name="textAppearanceHeadlineMedium">@style/TextAppearance.AturDana.HeadlineMedium</item>
+        <item name="textAppearanceHeadlineSmall">@style/TextAppearance.AturDana.HeadlineSmall</item>
+        <item name="textAppearanceTitleLarge">@style/TextAppearance.AturDana.TitleLarge</item>
+        <item name="textAppearanceTitleMedium">@style/TextAppearance.AturDana.TitleMedium</item>
+        <item name="textAppearanceTitleSmall">@style/TextAppearance.AturDana.TitleSmall</item>
+        <item name="textAppearanceBodyLarge">@style/TextAppearance.AturDana.BodyLarge</item>
+        <item name="textAppearanceBodyMedium">@style/TextAppearance.AturDana.BodyMedium</item>
+        <item name="textAppearanceBodySmall">@style/TextAppearance.AturDana.BodySmall</item>
+        <item name="textAppearanceLabelLarge">@style/TextAppearance.AturDana.LabelLarge</item>
+        <item name="textAppearanceLabelMedium">@style/TextAppearance.AturDana.LabelMedium</item>
+        <item name="textAppearanceLabelSmall">@style/TextAppearance.AturDana.LabelSmall</item>
+
+        <item name="materialButtonStyle">@style/Widget.AturDana.Button</item>
+    </style>
+
+    <!-- Poppins untuk semua komponen Material (hint, dialog, chip, snackbar, bottom nav, dll.) -->
+    <style name="TextAppearance.AturDana.HeadlineLarge" parent="TextAppearance.Material3.HeadlineLarge">
+        <item name="android:fontFamily">@font/poppins</item>
+    </style>
+    <style name="TextAppearance.AturDana.HeadlineMedium" parent="TextAppearance.Material3.HeadlineMedium">
+        <item name="android:fontFamily">@font/poppins</item>
+    </style>
+    <style name="TextAppearance.AturDana.HeadlineSmall" parent="TextAppearance.Material3.HeadlineSmall">
+        <item name="android:fontFamily">@font/poppins_semibold</item>
+    </style>
+    <style name="TextAppearance.AturDana.TitleLarge" parent="TextAppearance.Material3.TitleLarge">
+        <item name="android:fontFamily">@font/poppins_medium</item>
+    </style>
+    <style name="TextAppearance.AturDana.TitleMedium" parent="TextAppearance.Material3.TitleMedium">
+        <item name="android:fontFamily">@font/poppins_medium</item>
+    </style>
+    <style name="TextAppearance.AturDana.TitleSmall" parent="TextAppearance.Material3.TitleSmall">
+        <item name="android:fontFamily">@font/poppins_medium</item>
+    </style>
+    <style name="TextAppearance.AturDana.BodyLarge" parent="TextAppearance.Material3.BodyLarge">
+        <item name="android:fontFamily">@font/poppins_regular</item>
+    </style>
+    <style name="TextAppearance.AturDana.BodyMedium" parent="TextAppearance.Material3.BodyMedium">
+        <item name="android:fontFamily">@font/poppins_regular</item>
+    </style>
+    <style name="TextAppearance.AturDana.BodySmall" parent="TextAppearance.Material3.BodySmall">
+        <item name="android:fontFamily">@font/poppins_regular</item>
+    </style>
+    <style name="TextAppearance.AturDana.LabelLarge" parent="TextAppearance.Material3.LabelLarge">
+        <item name="android:fontFamily">@font/poppins_medium</item>
+    </style>
+    <style name="TextAppearance.AturDana.LabelMedium" parent="TextAppearance.Material3.LabelMedium">
+        <item name="android:fontFamily">@font/poppins_regular</item>
+    </style>
+    <style name="TextAppearance.AturDana.LabelSmall" parent="TextAppearance.Material3.LabelSmall">
+        <item name="android:fontFamily">@font/poppins_regular</item>
+    </style>
+
+    <!-- Teks serif (Junge) sesuai desain: heading, form auth, tombol utama -->
+    <style name="TextAppearance.AturDana.Junge" parent="TextAppearance.Material3.BodyLarge">
+        <item name="android:fontFamily">@font/junge</item>
+    </style>
+
+    <style name="Widget.AturDana.Button" parent="Widget.Material3.Button">
+        <item name="cornerRadius">15dp</item>
+        <item name="backgroundTint">@color/brand_cyan</item>
+        <item name="android:textColor">@color/white</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:fontFamily">@font/junge</item>
+        <item name="android:textSize">16sp</item>
+        <item name="android:minHeight">48dp</item>
+    </style>
+
+    <style name="Widget.AturDana.Button.Danger" parent="Widget.AturDana.Button">
+        <item name="backgroundTint">@color/danger_red</item>
+    </style>
+
+    <!-- Tombol "Filter": Poppins Medium 13sp -->
+    <style name="Widget.AturDana.Button.Filter" parent="Widget.AturDana.Button">
+        <item name="cornerRadius">10dp</item>
+        <item name="android:fontFamily">@font/poppins_medium</item>
+        <item name="android:textSize">13sp</item>
+    </style>
+
+    <!-- Tombol outline (tambah foto) -->
+    <style name="Widget.AturDana.Button.Outlined" parent="Widget.Material3.Button.OutlinedButton">
+        <item name="cornerRadius">15dp</item>
+        <item name="strokeColor">@color/brand_cyan</item>
+        <item name="android:textColor">@color/brand_cyan</item>
+        <item name="iconTint">@color/brand_cyan</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:fontFamily">@font/junge</item>
+        <item name="android:textSize">16sp</item>
+        <item name="android:minHeight">48dp</item>
+    </style>
+
+    <style name="ShapeAppearance.AturDana.Rounded" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">15dp</item>
+    </style>
+
+    <style name="Widget.AturDana.Button.Text" parent="Widget.Material3.Button.TextButton">
+        <item name="android:textColor">@color/brand_cyan</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:fontFamily">@font/junge</item>
+        <item name="android:textSize">16sp</item>
+    </style>
+
+    <style name="Widget.AturDana.Button.Text.Danger">
+        <item name="android:textColor">@color/danger_red</item>
+    </style>
+
+    <style name="Widget.AturDana.TextInput" parent="Widget.Material3.TextInputLayout.OutlinedBox">
+        <item name="boxCornerRadiusTopStart">15dp</item>
+        <item name="boxCornerRadiusTopEnd">15dp</item>
+        <item name="boxCornerRadiusBottomStart">15dp</item>
+        <item name="boxCornerRadiusBottomEnd">15dp</item>
+    </style>
+
+    <!-- Kolom isian dengan hint serif (halaman login, register, edit profil) -->
+    <style name="Widget.AturDana.TextInput.Serif">
+        <item name="hintTextAppearance">@style/TextAppearance.AturDana.Junge</item>
+        <item name="errorTextAppearance">@style/TextAppearance.AturDana.BodySmall</item>
+    </style>
+
+    <style name="Widget.AturDana.Dropdown" parent="Widget.Material3.TextInputLayout.OutlinedBox.ExposedDropdownMenu">
+        <item name="boxCornerRadiusTopStart">15dp</item>
+        <item name="boxCornerRadiusTopEnd">15dp</item>
+        <item name="boxCornerRadiusBottomStart">15dp</item>
+        <item name="boxCornerRadiusBottomEnd">15dp</item>
+    </style>
+
+    <!-- Pill putih berbingkai cyan (tanggal, Detail, Edit) -->
+    <style name="Widget.AturDana.Pill" parent="">
+        <item name="android:background">@drawable/bg_pill_white</item>
+        <item name="android:paddingStart">10dp</item>
+        <item name="android:paddingEnd">10dp</item>
+        <item name="android:paddingTop">2dp</item>
+        <item name="android:paddingBottom">2dp</item>
+        <item name="android:textSize">12sp</item>
+        <item name="android:fontFamily">@font/poppins_regular</item>
+    </style>
+
+    <style name="Widget.AturDana.FieldLabel" parent="">
+        <item name="android:textColor">@color/text_secondary</item>
+        <item name="android:textSize">12sp</item>
+        <item name="android:layout_marginTop">12dp</item>
+    </style>
+
+    <style name="Widget.AturDana.FieldValue" parent="">
+        <item name="android:background">@drawable/bg_field</item>
+        <item name="android:padding">12dp</item>
+        <item name="android:textColor">@color/text_primary</item>
+        <item name="android:textSize">14sp</item>
+        <item name="android:layout_marginTop">4dp</item>
+    </style>
+</resources>

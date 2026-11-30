@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="app_background">#121416</color>
+    <color name="surface_card">#1E2125</color>
+    <color name="login_background">#0F1A1D</color>
+    <color name="text_primary">#E8EAED</color>
+    <color name="text_secondary">#A0A7AE</color>
+    <color name="divider">#3A3F44</color>
+    <color name="brand_cyan_light">#0B3B45</color>
+    <color name="expense_card_bg">#2B2024</color>
+    <color name="expense_card_stroke">#33FF383C</color>
+</resources>

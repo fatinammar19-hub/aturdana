@@ -1,0 +1,241 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">AturDana</string>
+    <string name="tagline">Aplikasi Android Monitoring dan Manajemen Arus Keuangan Pribadi.</string>
+
+    <!-- Umum -->
+    <string name="save">Simpan</string>
+    <string name="back">Kembali</string>
+    <string name="cancel">Batal</string>
+    <string name="delete">Hapus</string>
+    <string name="edit">Edit</string>
+    <string name="reset">Reset</string>
+    <string name="apply">Terapkan</string>
+    <string name="filter">Filter</string>
+    <string name="retry">Coba lagi</string>
+    <string name="percent_format">%1$d%%</string>
+    <string name="error_generic">Terjadi kesalahan. Silakan coba lagi.</string>
+    <string name="error_load_data">Gagal memuat data.</string>
+    <string name="error_not_found">Data tidak ditemukan.</string>
+
+    <!-- Auth -->
+    <string name="login_title">MASUK</string>
+    <string name="register_title">DAFTAR</string>
+    <string name="login">Login</string>
+    <string name="register">Daftar</string>
+    <string name="hint_username">Username</string>
+    <string name="hint_email">Email</string>
+    <string name="hint_password">Password</string>
+    <string name="hint_confirm_password">Konfirmasi password</string>
+    <string name="no_account">Tidak ada akun?</string>
+    <string name="register_here">Daftar disini</string>
+    <string name="have_account">Sudah ada akun?</string>
+    <string name="login_here">Masuk disini</string>
+    <string name="error_username_empty">Username tidak boleh kosong</string>
+    <string name="error_username_format">Username 3-20 karakter: huruf, angka, titik, atau garis bawah</string>
+    <string name="error_username_taken">Username sudah dipakai</string>
+    <string name="error_email_empty">Email tidak boleh kosong</string>
+    <string name="error_email_format">Format email tidak valid</string>
+    <string name="error_email_taken">Email sudah terdaftar</string>
+    <string name="error_password_empty">Password tidak boleh kosong</string>
+    <string name="error_password_short">Password minimal 6 karakter</string>
+    <string name="error_confirm_empty">Konfirmasi password tidak boleh kosong</string>
+    <string name="error_confirm_mismatch">Konfirmasi password tidak sama</string>
+    <string name="error_wrong_credentials">Email atau password salah</string>
+    <string name="error_weak_password">Password terlalu lemah, gunakan minimal 6 karakter</string>
+    <string name="error_network">Tidak ada koneksi internet. Periksa jaringan Anda lalu coba lagi.</string>
+    <string name="error_too_many_requests">Terlalu banyak percobaan. Coba lagi beberapa saat lagi.</string>
+    <string name="error_firebase_not_configured">Firebase belum dikonfigurasi. Tambahkan file google-services.json (lihat DEPLOY.md).</string>
+    <string name="forgot_password">Lupa password?</string>
+    <string name="forgot_password_title">Reset password</string>
+    <string name="forgot_password_message">Masukkan email akun Anda. Tautan untuk membuat password baru akan dikirim ke email tersebut.</string>
+    <string name="forgot_password_send">Kirim</string>
+    <string name="reset_link_sent">Tautan reset password sudah dikirim. Periksa kotak masuk email Anda.</string>
+    <string name="email_cannot_change">Email tidak dapat diubah</string>
+
+    <!-- Navigasi -->
+    <string name="nav_home">Beranda</string>
+    <string name="nav_keuangan">Keuangan</string>
+    <string name="nav_history">Riwayat</string>
+    <string name="nav_profile">Saya</string>
+
+    <!-- Beranda -->
+    <string name="status_no_data">belum ada data</string>
+    <string name="status_safe">keuangan aman</string>
+    <string name="status_warning">keuangan waspada</string>
+    <string name="status_danger">keuangan boros</string>
+    <string name="month_summary">Pemasukan %1$s • Pengeluaran %2$s %3$s</string>
+    <string name="period_label_day">hari ini</string>
+    <string name="period_label_week">minggu ini</string>
+    <string name="period_label_month">bulan ini</string>
+    <string name="period_label_manual">sejak reset terakhir</string>
+    <string name="my_savings">Tabungan saya</string>
+    <string name="chart_hint">Tekan lama kartu persentase untuk melihat grafik</string>
+    <string name="chart_title">Grafik keuangan</string>
+    <string name="chart_days">7 hari terakhir</string>
+    <string name="chart_months">12 bulan terakhir</string>
+    <string name="chart_total_days">Total 7 hari terakhir: %1$s</string>
+    <string name="chart_total_months">Total 12 bulan terakhir: %1$s</string>
+    <string name="add_saving">+ Tambah</string>
+    <string name="empty_savings">Belum ada tabungan. Ketuk \"+ Tambah\" untuk membuat target tabungan.</string>
+    <string name="saving_amounts">%1$s dari %2$s</string>
+    <string name="saving_created">Tabungan dibuat</string>
+
+    <!-- Tabungan -->
+    <string name="dialog_add_saving_title">Tambah tabungan</string>
+    <string name="dialog_edit_saving_title">Ubah tabungan</string>
+    <string name="hint_saving_title">Judul tabungan</string>
+    <string name="hint_saving_target">Target</string>
+    <string name="hint_description">Deskripsi</string>
+    <string name="add_photo">Tambah foto</string>
+    <string name="change_photo">Ubah foto</string>
+    <string name="remove_photo">Hapus foto</string>
+    <string name="photo_source_title">Tambah foto dari</string>
+    <string name="photo_camera">Kamera</string>
+    <string name="photo_gallery">Galeri</string>
+    <string name="detail_photo">Foto</string>
+    <string name="error_photo">Foto gagal diproses. Coba pilih foto lain.</string>
+    <string name="error_no_camera">Aplikasi kamera tidak ditemukan di perangkat ini.</string>
+    <string name="error_target_invalid">Target harus lebih dari 0</string>
+    <string name="saving_target_format">Target %1$s</string>
+    <string name="daily">Harian</string>
+    <string name="saving_reminder">Ingatkan saya menabung setiap hari.</string>
+    <string name="hint_deposit">Jumlah setoran</string>
+    <string name="deposit">Tabung</string>
+    <string name="saving_deposit_note">Setoran tabungan</string>
+    <string name="saving_deposit_success">Setoran tabungan berhasil</string>
+    <string name="saving_updated">Tabungan diperbarui</string>
+    <string name="saving_from_finance">Gunakan uang dari keuangan (dicatat sebagai pengeluaran)</string>
+    <string name="saving_expense_title">Tabungan: %1$s</string>
+    <string name="saving_expense_note">Setoran ke tabungan</string>
+    <string name="category_saving">Tabungan</string>
+    <string name="saving_deposit_success_expense">Setoran berhasil dan dicatat sebagai pengeluaran</string>
+    <string name="dialog_delete_saving_title">Hapus tabungan?</string>
+    <string name="dialog_delete_saving_message">Tabungan beserta seluruh riwayat setorannya akan dihapus.</string>
+
+    <!-- Keuangan / form -->
+    <string name="header_add">+</string>
+    <string name="header_edit">Edit</string>
+    <string name="keuangan_add_caption">Ketuk untuk menambah catatan keuangan</string>
+    <string name="hint_amount">0</string>
+    <string name="amount_caption_saving">Target tabungan</string>
+    <string name="hint_title">Judul</string>
+    <string name="hint_type">Tipe keuangan</string>
+    <string name="hint_category">Jenis keuangan</string>
+    <string name="hint_date">Tanggal</string>
+    <string name="reminder_label">Berikan pengingat mengenai keuangan ini.</string>
+    <string name="pick_date">Pilih tanggal</string>
+    <string name="type_income">Pemasukan</string>
+    <string name="type_expense">Pengeluaran</string>
+    <string name="type_saving">Tabungan</string>
+    <string name="error_amount_invalid">Jumlah harus lebih dari 0</string>
+    <string name="error_title_empty">Judul tidak boleh kosong</string>
+    <string name="error_type_empty">Pilih tipe keuangan</string>
+    <string name="error_category_empty">Pilih jenis keuangan</string>
+    <string name="error_reminder_past_date">Tanggal pengingat tidak boleh sebelum hari ini</string>
+    <string name="saved_success">Data tersimpan</string>
+    <string name="deleted_success">Data dihapus</string>
+
+    <string-array name="categories_income">
+        <item>Gaji</item>
+        <item>Bonus</item>
+        <item>Hadiah</item>
+        <item>Uang saku</item>
+        <item>Lainnya</item>
+    </string-array>
+    <string-array name="categories_expense">
+        <item>Makanan</item>
+        <item>Transportasi</item>
+        <item>Belanja</item>
+        <item>Tagihan</item>
+        <item>Hiburan</item>
+        <item>Kesehatan</item>
+        <item>Pendidikan</item>
+        <item>Lainnya</item>
+    </string-array>
+    <string-array name="days_short">
+        <item>Sen</item>
+        <item>Sel</item>
+        <item>Rab</item>
+        <item>Kam</item>
+        <item>Jum</item>
+        <item>Sab</item>
+        <item>Min</item>
+    </string-array>
+
+    <!-- Detail -->
+    <string name="detail_type">Tipe keuangan</string>
+    <string name="detail_category">Jenis keuangan</string>
+    <string name="detail_date">Tanggal</string>
+    <string name="detail_reminder">Pengingat</string>
+    <string name="detail_description">Deskripsi</string>
+    <string name="reminder_on">Aktif</string>
+    <string name="reminder_off">Tidak aktif</string>
+    <string name="no_description">Tidak ada deskripsi</string>
+    <string name="dialog_delete_title">Hapus data ini?</string>
+    <string name="dialog_delete_message">Data yang dihapus tidak dapat dikembalikan.</string>
+
+    <!-- Riwayat -->
+    <string name="search_hint">Cari judul, jenis, atau deskripsi</string>
+    <string name="history_this_month">Riwayat bulan ini</string>
+    <string name="detail_chip">Detail ›</string>
+    <string name="empty_history">Belum ada riwayat. Tambahkan catatan di tab Keuangan.</string>
+    <string name="search_not_found">Data tidak ditemukan.</string>
+    <string name="filter_type">Tipe keuangan</string>
+    <string name="filter_all">Semua</string>
+    <string name="filter_sort">Urutkan</string>
+    <string name="sort_newest">Terbaru</string>
+    <string name="sort_oldest">Terlama</string>
+    <string name="sort_highest">Jumlah terbesar</string>
+    <string name="sort_lowest">Jumlah terkecil</string>
+
+    <!-- Profil -->
+    <string name="edit_profile">Edit Profile</string>
+    <string name="reset_history">Reset Riwayat</string>
+    <string name="notif_switch">Aktifkan fitur notifikasi untuk perangkat ini.</string>
+    <string name="show_savings_switch">Munculkan Tabungan di Halaman awal.</string>
+    <string name="dark_mode_switch">Aktifkan mode gelap.</string>
+    <string name="logout">Logout</string>
+
+    <!-- Pengaturan -->
+    <string name="settings_title">Pengaturan</string>
+    <string name="settings_section_notif">Notifikasi</string>
+    <string name="settings_reminder_time">Waktu muncul notifikasi</string>
+    <string name="settings_reminder_time_desc">Berlaku untuk semua pengingat (catatan, tabungan, dan kondisi keuangan).</string>
+    <string name="settings_pick_time">Pilih waktu notifikasi</string>
+    <string name="time_format">%1$02d:%2$02d</string>
+    <string name="reminder_time_changed">Waktu notifikasi diperbarui</string>
+    <string name="settings_percent_reminder">Ingatkan kondisi keuangan di Beranda setiap hari (hanya saat waspada atau boros).</string>
+    <string name="settings_section_percent">Persentase Beranda</string>
+    <string name="percent_mode_manual">Manual</string>
+    <string name="percent_mode_auto">Otomatis</string>
+    <string name="period_daily">Per hari</string>
+    <string name="period_weekly">Per minggu</string>
+    <string name="period_monthly">Per bulan</string>
+    <string name="percent_info_manual">Persentase dihitung sejak reset terakhir. Reset kapan saja dengan tombol di bawah, riwayat tidak dihapus.</string>
+    <string name="percent_info_daily">Persentase otomatis kembali ke 0% setiap hari. Riwayat tidak dihapus.</string>
+    <string name="percent_info_weekly">Persentase otomatis kembali ke 0% setiap minggu (mulai Senin). Riwayat tidak dihapus.</string>
+    <string name="percent_info_monthly">Persentase otomatis kembali ke 0% setiap bulan. Riwayat tidak dihapus.</string>
+    <string name="percent_reset_now">Reset persentase sekarang</string>
+    <string name="dialog_percent_reset_title">Reset persentase?</string>
+    <string name="dialog_percent_reset_message">Persentase di Beranda kembali ke 0%. Riwayat keuangan tidak dihapus.</string>
+    <string name="percent_reset_done">Persentase direset</string>
+    <string name="settings_section_data">Data</string>
+    <string name="notif_title_percent_warning">Keuangan waspada</string>
+    <string name="notif_text_percent_warning">Pengeluaran sudah %1$d%% dari pemasukan (%2$s). Mulai berhemat ya.</string>
+    <string name="notif_title_percent_danger">Keuangan boros</string>
+    <string name="notif_text_percent_danger">Pengeluaran sudah %1$d%% dari pemasukan (%2$s). Kurangi pengeluaran.</string>
+    <string name="profile_updated">Profil diperbarui</string>
+    <string name="dialog_reset_title">Reset riwayat?</string>
+    <string name="dialog_reset_message">Semua catatan pemasukan dan pengeluaran serta setoran tabungan akan dihapus. Target tabungan tetap ada, tetapi saldonya kembali ke 0.</string>
+    <string name="history_reset_done">Riwayat dihapus</string>
+
+    <!-- Notifikasi -->
+    <string name="channel_name">Pengingat keuangan</string>
+    <string name="channel_description">Pengingat catatan keuangan dan target tabungan</string>
+    <string name="notif_title_keuangan">Pengingat keuangan</string>
+    <string name="notif_text_keuangan">%1$s • %2$s</string>
+    <string name="notif_title_tabungan">Waktunya menabung</string>
+    <string name="notif_text_tabungan">Jangan lupa menabung untuk \"%1$s\" hari ini.</string>
+    <string name="notif_permission_denied">Izin notifikasi ditolak, pengingat tidak aktif. Aplikasi tetap bisa dipakai seperti biasa.</string>
+</resources>
