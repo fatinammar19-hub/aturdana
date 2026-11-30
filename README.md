@@ -96,9 +96,9 @@ AturDana/
 
 ## 5. Identitas Mahasiswa & Pengumpulan
 
-* **Nama:** [Isi Nama Mahasiswa]
-* **NIM:** [Isi NIM Mahasiswa]
+* **Nama:** Ammar fatin
+* **NIM:** 240170164
 * **Judul/Topik Aplikasi:** AturDana — Aplikasi Manajemen Keuangan Pribadi
-* **Link GitHub:** [Isi Link Repository GitHub]
-* **Link Download APK:** [Isi Link Download APK]
-* **Link Video Demo (3–5 Menit):** [Isi Link Video Demo]
+* **Link GitHub:** https://github.com/fatinammar19-hub/aturdana.git
+* **Link Download APK:** https://github.com/fatinammar19-hub/aturdana/releases/download/v1.0/AturDana-v1.0.apk
+* **Link Video Demo (3–5 Menit):** -
