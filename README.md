@@ -1,60 +1,104 @@
 # AturDana
 
-Aplikasi Android untuk monitoring dan manajemen arus keuangan pribadi (UAS Mobile Programming).
-Kotlin · XML + Material 3 (mode terang/gelap) · MVVM (ViewModel + Repository) · Room (SQLite) · Navigation Component · WorkManager.
+Aplikasi manajemen keuangan pribadi berbasis Android yang dibangun menggunakan **Kotlin**, arsitektur **MVVM** (`ViewModel` dan `Repository`), serta penyimpanan lokal **Room** dengan antarmuka **XML + Material Design**.
 
-## Cara menjalankan di Android Studio
-1. **File → Open** lalu pilih folder `AturDana` (yang berisi `settings.gradle.kts`).
-2. Tunggu *Gradle Sync* selesai. Jika Android Studio menawarkan *Upgrade AGP/Gradle*, boleh diterima.
-3. Pilih emulator atau perangkat (Android 8.0 / API 26 ke atas), lalu tekan **Run**.
-4. **Sebelum login:** siapkan Firebase dan tambahkan `app/google-services.json` (langkah lengkap di [DEPLOY.md](DEPLOY.md), bagian A).
-5. Buka aplikasi → **Daftar** akun baru → langsung masuk ke Beranda. Login memakai **email** dan password.
+---
 
-Versi: AGP 8.7.3, Gradle 8.9, Kotlin 2.0.21, compileSdk 35, minSdk 26, JDK 17.
+## 1. Informasi Tugas & Proyek
+* **Mata Kuliah:** Mobile Programming (UAS Berbasis Proyek)
+* **Topik / Judul Aplikasi:** AturDana (Pencatatan Keuangan, Riwayat Transaksi, dan Target Tabungan)
+* **Platform & Bahasa:** Android (Android Studio) — **Kotlin**
+* **Arsitektur:** MVVM (`ViewModel` + `Repository`)
+* **Penyimpanan Data:** Room Database (`AppDatabase`, `Daos`, `Entities`) & `SessionManager`
+* **Antarmuka & Navigasi:** XML Layout, Material Design, `BottomNavigationView`, `RecyclerView`, serta tipografi kustom (`Poppins` & `Junge`)
 
-## Alur uji cepat
-1. Tab **Keuangan** → kartu **+** → isi form → *Simpan* (buat pemasukan dan pengeluaran).
-2. Di form, pilih tipe **Tabungan**: kolom *Jenis keuangan* otomatis dinonaktifkan dan jumlah menjadi **target tabungan**. Simpan → tabungan muncul di Beranda dan Riwayat.
-3. **Beranda**: persentase pengeluaran/pemasukan bulan ini dan status keuangan. **Tekan lama kartu persentase** → popup grafik batang pemasukan/pengeluaran (7 hari terakhir per hari, atau 12 bulan terakhir per bulan); tombol **Kembali** di kanan bawah. Ketuk atau tekan lama kartu tabungan (atau item bertipe Tabungan di Riwayat) → halaman Tabungan: setor (*Tabung*), grafik harian, pengingat harian. Centang **Gunakan uang dari keuangan** agar setoran otomatis dicatat sebagai pengeluaran (muncul di Riwayat dan memengaruhi persentase Beranda). Tombol **+ Tambah** juga membuat target tabungan.
-4. **Riwayat**: cari (SearchView), **Filter** (tipe + urutan), ketuk item → Detail → Edit / Hapus (ada dialog konfirmasi). Tombol **←** di pojok kiri atas kembali dari halaman Detail, Form, dan Tabungan.
-5. **Foto:** di form Pemasukan/Pengeluaran ada tombol **Tambah foto** (di bawah Deskripsi) → pilih **Kamera** atau **Galeri**. Foto tampil di halaman **Detail** (tidak tersedia untuk tipe Tabungan).
-6. **Saya**: Edit Profile, tombol **Pengaturan**, switch **Aktifkan mode gelap** (di bawah Pengaturan), switch notifikasi (meminta izin runtime), Logout.
-7. Untuk menguji notifikasi: buat catatan dengan tanggal hari ini dan pengingat aktif; notifikasi muncul beberapa detik kemudian (pukul 08.00 sudah lewat).
+---
 
-## Pengaturan (Saya → Pengaturan)
-- **Waktu muncul notifikasi:** pilih jam (bawaan 08.00); semua pengingat yang aktif dijadwalkan ulang otomatis.
-- **Pengingat kondisi keuangan:** switch notifikasi harian, hanya muncul saat status **waspada** atau **boros**.
-- **Reset persentase Beranda** tanpa menghapus riwayat: **Manual** (tombol *Reset persentase sekarang*) atau **Otomatis** per hari / per minggu (Senin) / per bulan. Tombol reset manual juga tersedia di mode otomatis.
-- **Reset Riwayat** (dipindahkan dari Profil): menghapus pemasukan, pengeluaran, setoran, dan foto.
+## 2. Pemenuhan Fitur Wajib Tugas
 
-## Pemetaan ke fitur wajib UAS
-| No | Fitur | Implementasi |
-|----|-------|--------------|
-| 1 | Autentikasi | **Firebase Authentication** (email + password): registrasi, login, lupa password, logout, sesi tersimpan, pesan error jelas termasuk saat tidak ada internet. Kode di `data/repository/AuthRepository.kt` dan `ui/auth`. |
-| 2 | CRUD + penyimpanan persisten | Entitas `Keuangan` (judul, jumlah, tipe, jenis, tanggal, deskripsi, pengingat, …) di Room; `RecyclerView` di Riwayat; hapus dengan dialog konfirmasi. |
-| 3 | Pencarian / filter | `SearchView` + filter tipe + 4 urutan; hasil berubah saat mengetik; pesan "Data tidak ditemukan". |
-| 4 | Detail & navigasi | `BottomNavigationView` + Navigation Component; Login, Register, Beranda, Keuangan, Form, Riwayat, Detail, Tabungan, Profil (9 layar). State form disimpan di ViewModel agar aman saat layar diputar. |
-| 5 | Integrasi fitur perangkat | **Notifikasi lokal terjadwal** (WorkManager) dengan izin `POST_NOTIFICATIONS` diminta saat runtime; bila ditolak aplikasi tetap normal. **Kamera + galeri** untuk foto catatan (FileProvider dan Photo Picker, tanpa izin berbahaya; bila tidak ada aplikasi kamera, muncul pesan dan aplikasi tetap normal). |
-| 6 | UI/UX | Material 3, `ConstraintLayout`, dp/sp, teks di `strings.xml`, state **loading / empty / error** (`UiState`). |
-| 7 | Validasi & stabilitas | Semua form divalidasi (kosong, format email, angka > 0, tanggal pengingat, password cocok); operasi database dibungkus try/catch. |
-| 8 | Deployment | Lihat bagian di bawah. |
+### 2.1 Autentikasi Pengguna
+* **Registrasi, Login, & Logout:** Disediakan melalui `LoginActivity`, `RegisterActivity`, `AuthViewModel`, `AuthRepository`, serta dialog lupa kata sandi (`dialog_forgot_password.xml`).
+* **Persistensi Sesi:** Dikelola menggunakan `SessionManager` sehingga pengguna tetap masuk saat aplikasi dibuka kembali.
+* **Penanganan Error:** Validasi dan umpan balik pesan kesalahan saat proses login atau registrasi gagal melalui `UiState`.
 
-## Struktur data (ERD)
+### 2.2 Pengelolaan Data Utama (CRUD)
+* **Create, Read, Update, Delete:** Diimplementasikan pada pengelolaan transaksi keuangan (`KeuanganFragment`, `FormFragment`, `DetailFragment`, `FormViewModel`, `DetailViewModel`), daftar riwayat (`RiwayatFragment`, `RiwayatViewModel`, `HistoryAdapter`), serta target tabungan (`SavingFragment`, `SavingDialog`, `SavingViewModel`, `SavingAdapter`).
+* **Penyimpanan Persisten:** Seluruh data disimpan secara lokal menggunakan **Room** (`Entities.kt`, `Daos.kt`, `AppDatabase.kt`) melalui `FinanceRepository` sehingga data tetap aman ketika aplikasi ditutup.
+
+### 2.3 Pencarian atau Filter Data
+* Pengguna dapat menyaring data transaksi berdasarkan kategori/periode melalui dialog filter (`dialog_filter.xml`) serta memantau ringkasan melalui grafik (`dialog_history_chart.xml`, `ChartBuilder.kt`, `DailyBarChartView.kt`).
+
+### 2.4 Halaman Detail dan Navigasi
+* **Navigasi Multi-Layar:** Menggunakan `MainActivity`, `nav_main.xml`, dan `menu_bottom_nav.xml` (`BottomNavigationView`) untuk berpindah antar halaman utama (Beranda, Keuangan, Tabungan, Riwayat, Profil/Pengaturan) serta halaman detail transaksi (`DetailFragment`).
+* **Stabilitas Layar & Tombol Kembali:** State dipertahankan oleh `ViewModel` dan `UiState` agar tidak hilang saat rotasi layar maupun navigasi kembali.
+
+### 2.5 Integrasi Layanan atau Fitur Perangkat
+* **Notifikasi Lokal Terjadwal:** Pengingat pencatatan keuangan menggunakan `ReminderScheduler`, `NotificationHelper`, dan `ReminderWorker`.
+* **Akses Kamera / Galeri:** Pengelolaan gambar profil/lampiran menggunakan `ImageUtil.kt` dan konfigurasi `file_paths.xml` dengan penanganan izin saat *runtime*.
+
+### 2.6 Tampilan dan Pengalaman Pengguna (UI/UX)
+* **Material Design & Responsivitas:** Penerapan tema, warna, dimensi (`colors.xml`, `themes.xml`, `dimens.xml`), serta dukungan mode gelap (`values-night`).
+* **State UI & Sumber Daya Teks:** Pengelolaan status *loading*, *empty*, dan *error* melalui `UiState.kt` dan `layout_state.xml`, serta pemusatan teks pada `res/values/strings.xml`.
+
+### 2.7 Validasi dan Stabilitas
+* Validasi input form (kolom wajib, format input, dan nominal) diterapkan pada lapisan UI dan `ViewModel` (`FormFragment`, `FormViewModel`, `LoginActivity`, `RegisterActivity`) bersama utilitas pemformatan (`Formatters.kt`, `DateHelper.kt`).
+
+### 2.8 Deployment dan Distribusi
+* Proyek siap di-build menjadi **Signed APK / AAB** melalui konfigurasi Gradle (`build.gradle.kts`, `proguard-rules.pro`) dengan panduan distribusi pada `DEPLOY.md`.
+
+---
+
+## 3. Struktur Proyek
+```text
+AturDana/
+├── app/
+│   ├── build.gradle.kts
+│   └── src/main/
+│       ├── AndroidManifest.xml
+│       ├── java/com/aturdana/app/
+│       │   ├── data/
+│       │   │   ├── local/        # AppDatabase.kt, Daos.kt, Entities.kt
+│       │   │   └── repository/   # AuthRepository.kt, FinanceRepository.kt
+│       │   ├── notification/ # NotificationHelper.kt, ReminderScheduler.kt, ReminderWorker.kt
+│       │   ├── ui/
+│       │   │   ├── auth/       # LoginActivity.kt, RegisterActivity.kt, AuthViewModel.kt
+│       │   │   ├── home/       # HomeFragment.kt, HomeViewModel.kt, ChartBuilder.kt, ...
+│       │   │   ├── keuangan/   # KeuanganFragment.kt, FormFragment.kt, DetailFragment.kt, ...
+│       │   │   ├── main/       # MainActivity.kt
+│       │   │   ├── profile/    # ProfileFragment.kt, ProfileViewModel.kt
+│       │   │   ├── riwayat/    # RiwayatFragment.kt, RiwayatViewModel.kt, HistoryAdapter.kt
+│       │   │   ├── saving/     # SavingFragment.kt, SavingDialog.kt, SavingViewModel.kt
+│       │   │   ├── settings/   # SettingsFragment.kt, SettingsViewModel.kt
+│       │   │   └── widget/     # DailyBarChartView.kt
+│       │   └── util/           # SessionManager.kt, UiState.kt, ImageUtil.kt, DateHelper.kt, ...
+│       └── res/                # layout, drawable, menu, navigation, values, font, mipmap, xml
+├── build.gradle.kts
+├── settings.gradle.kts
+└── DEPLOY.md
 ```
-users(id PK, username, email UNIQUE, firebaseUid UNIQUE, createdAt)   -- profil lokal yang dipetakan ke akun Firebase
-tabungan(id PK, userId, judul, deskripsi, target, tanggal, pengingat)
-keuangan(id PK, userId, judul, jumlah, tipe[INCOME|EXPENSE|SAVING], jenis,
-         tanggal, deskripsi, pengingat, fotoPath, tabunganId FK→tabungan.id ON DELETE CASCADE)
-setoran(id PK, userId, tabunganId FK→tabungan.id ON DELETE CASCADE, jumlah, tanggal)
-```
-Catatan bertipe SAVING di `keuangan` mewakili target tabungannya (jumlah = target). Saldo tabungan dan grafik harian dihitung dari tabel `setoran`. Versi database 4 (perubahan ke Firebase mereset data uji lama; data tersimpan lokal per akun): jika sebelumnya memasang versi lama aplikasi, data uji lama dihapus otomatis (atau uninstall dulu).
 
-## Deployment dan distribusi
-Langkah lengkap Firebase, GitHub, **signed APK**, dan **GitHub Releases** ada di **[DEPLOY.md](DEPLOY.md)**.
+---
 
-## Catatan penting
-- Login memakai **email** (Firebase). Registrasi tetap meminta username yang dipakai sebagai nama tampilan. Email tidak dapat diubah dari halaman Edit Profile.
-- Tombol "Google" pada desain Figma tidak diimplementasikan (butuh konfigurasi Google Sign-In tambahan).
-- Mode gelap: pilihan tersimpan di preferensi dan diterapkan saat aplikasi dibuka. Warna kartu status di Beranda mengikuti kondisi: aman (cyan), waspada (oranye), boros (merah).
-- Logo aplikasi: `res/drawable-nodpi/ic_logo.png` (logo asli di dalam kotak #00C0E8, radius 15, rasio 82:72 seperti Figma). Ikon launcher memakai logo yang sama di atas latar #00C0E8.
-- Font (disertakan di `res/font`): **Poppins** untuk teks umum dan **Junge** untuk heading, kolom auth, dan tombol. Pada desain Figma halaman Profil memakai font serif Ponomar; di aplikasi dipetakan ke Junge.
+## 4. Checklist Penilaian Fitur Wajib
+
+| No | Fitur Wajib | Status | Keterangan Implementasi |
+| :--- | :--- | :---: | :--- |
+| 1 | Autentikasi (login, registrasi, logout) | ☑ | `LoginActivity`, `RegisterActivity`, `SessionManager` |
+| 2 | CRUD data utama dengan penyimpanan persisten | ☑ | Room (`AppDatabase`), `FormFragment`, `DetailFragment`, `SavingFragment` |
+| 3 | Pencarian atau filter | ☑ | `dialog_filter.xml`, `RiwayatViewModel` |
+| 4 | Detail dan navigasi (minimal 3 layar) | ☑ | `BottomNavigationView` (`nav_main.xml`), `DetailFragment` |
+| 5 | Minimal 1 integrasi layanan/fitur perangkat | ☑ | Notifikasi terjadwal (`ReminderWorker`) & Kamera/Galeri (`ImageUtil`) |
+| 6 | UI/UX Material + loading/empty/error state | ☑ | Material Design, Dark Mode (`values-night`), `UiState.kt`, `layout_state.xml` |
+| 7 | Validasi input dan stabilitas | ☑ | Validasi form pada `AuthViewModel` & `FormViewModel` |
+| 8 | Signed APK + link distribusi | ☑ | Konfigurasi build release & `DEPLOY.md` |
+
+---
+
+## 5. Identitas Mahasiswa & Pengumpulan
+
+* **Nama:** [Isi Nama Mahasiswa]
+* **NIM:** [Isi NIM Mahasiswa]
+* **Judul/Topik Aplikasi:** AturDana — Aplikasi Manajemen Keuangan Pribadi
+* **Link GitHub:** [Isi Link Repository GitHub]
+* **Link Download APK:** [Isi Link Download APK]
+* **Link Video Demo (3–5 Menit):** [Isi Link Video Demo]
