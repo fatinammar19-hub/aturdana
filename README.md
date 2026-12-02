@@ -101,4 +101,4 @@ AturDana/
 * **Judul/Topik Aplikasi:** AturDana — Aplikasi Manajemen Keuangan Pribadi
 * **Link GitHub:** https://github.com/fatinammar19-hub/aturdana.git
 * **Link Download APK:** https://github.com/fatinammar19-hub/aturdana/releases/download/v1.0/AturDana-v1.0.apk
-* **Link Video Demo (3–5 Menit):** -
+* **Link Video Demo (3–5 Menit):** https://youtu.be/W-6MzIRwoK0
